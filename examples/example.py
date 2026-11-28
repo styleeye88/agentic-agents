@@ -1,7 +1,11 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 Agency Agents - Quick Start Example.
 """
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from orchestrator.runner import OrchestratorRunner
 from agents.search_agent import SearchAgent
 from agents.coder_agent import CoderAgent
@@ -24,3 +28,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
