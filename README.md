@@ -75,6 +75,25 @@ npm install
 npm start
 ```
 
+## 锦澜控股任务智能体
+
+在仓库中通过 `JinlanTaskAgent` 管理锦澜集团任务：
+
+```python
+from agents import JinlanTaskAgent
+
+agent = JinlanTaskAgent()
+print(agent.run({
+    "action": "create",
+    "title": "集团年度战略规划终稿",
+    "department": "战略发展部",
+    "owner": "张明",
+    "due_date": "2026-12-31",
+    "status": "progress",
+}))
+print(agent.run({"action": "summary"}))
+```
+
 ## License
 
 MIT

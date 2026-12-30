@@ -102,7 +102,6 @@ function renderBoard() {
     const matchesStatus = statusFilter === "all" || task.status === statusFilter;
     const matchesSearch = !search ||
       task.title.toLowerCase().includes(search) ||
-      task.owner.toLowered?.includes(search) ||
       task.owner.toLowerCase().includes(search);
     return matchesStatus && matchesSearch;
   });
