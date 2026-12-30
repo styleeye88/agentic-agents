@@ -65,6 +65,16 @@ ruff check .
 python examples/example.py
 ```
 
+## 锦澜控股任务桌面应用
+
+独立的 Electron 桌面应用位于 `apps/jinlan-task/`：
+
+```bash
+cd apps/jinlan-task
+npm install
+npm start
+```
+
 ## License
 
 MIT

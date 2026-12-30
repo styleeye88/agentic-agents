@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>锦澜控股集团任务</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">锦</div>
+          <div>
+            <strong>锦澜控股</strong>
+            <span>集团任务中心</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="主导航">
+          <button class="nav-item active" data-view="overview">
+            <span class="nav-icon">▦</span><span>任务概览</span>
+          </button>
+          <button class="nav-item" data-view="board">
+            <span class="nav-icon">▥</span><span>任务看板</span>
+          </button>
+          <button class="nav-item" data-view="members">
+            <span class="nav-icon">♙</span><span>成员管理</span>
+          </button>
+          <button class="nav-item" data-view="reports">
+            <span class="nav-icon">⌁</span><span>统计报表</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="avatar">翟</div>
+          <div class="user-meta">
+            <strong>翟总</strong>
+            <span>董事长</span>
+          </div>
+          <button class="icon-button" aria-label="设置">⚙</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">工作台</p>
+            <h1 id="pageTitle">任务概览</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button notification" aria-label="通知">◉</button>
+            <button class="primary-button" id="newTaskButton"><span>＋</span> 新建任务</button>
+            <div class="window-controls" aria-label="窗口控制">
+              <button id="minimizeWindow" aria-label="最小化">−</button>
+              <button id="maximizeWindow" aria-label="最大化">□</button>
+              <button id="closeWindow" aria-label="关闭">×</button>
+            </div>
+          </div>
+        </header>
+
+        <div class="view active" id="overviewView">
+          <section class="summary-grid" id="summaryGrid"></section>
+
+          <section class="workspace-grid">
+            <div class="panel progress-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-kicker">本周目标</p>
+                  <h2>集团任务进度</h2>
+                </div>
+                <button class="text-button" data-go-board>查看全部 <span>›</span></button>
+              </div>
+              <div class="progress-ring-wrap">
+                <div class="progress-ring" id="progressRing">
+                  <div class="progress-ring-center">
+                    <strong id="completionRate">0%</strong>
+                    <span>整体完成率</span>
+                  </div>
+                </div>
+              </div>
+              <div class="legend" id="progressLegend"></div>
+            </div>
+
+            <div class="panel deadline-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="panel-kicker">重点关注</p>
+                  <h2>近期截止任务</h2>
+                </div>
+              </div>
+              <div class="task-list" id="deadlineList"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="view" id="boardView">
+          <div class="board-toolbar">
+            <div class="filter-group">
+              <button class="filter-button active" data-status-filter="all">全部任务</button>
+              <button class="filter-button" data-status-filter="todo">待处理</button>
+              <button class="filter-button" data-status-filter="progress">进行中</button>
+              <button class="filter-button" data-status-filter="done">已完成</button>
+            </div>
+            <input class="search-input" id="taskSearch" type="search" placeholder="搜索任务或负责人" />
+          </div>
+          <section class="kanban" id="kanbanBoard"></section>
+        </div>
+
+        <div class="view" id="membersView">
+          <section class="placeholder-panel">
+            <h2>成员管理</h2>
+            <p>为集团各部门配置负责人、协作成员与任务权限。</p>
+          </section>
+        </div>
+
+        <div class="view" id="reportsView">
+          <section class="placeholder-panel">
+            <h2>统计报表</h2>
+            <p>按部门、周期和任务状态查看执行情况。</p>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="taskDialog">
+      <form id="taskForm" method="dialog">
+        <div class="dialog-header">
+          <div>
+            <p class="panel-kicker">锦澜任务中心</p>
+            <h2>新建任务</h2>
+          </div>
+          <button type="button" class="dialog-close" id="closeDialog" aria-label="关闭">×</button>
+        </div>
+        <label>任务名称<input name="title" required placeholder="请输入任务名称" /></label>
+        <label>所属部门
+          <select name="department">
+            <option>集团办公室</option>
+            <option>战略发展部</option>
+            <option>财务部</option>
+            <option>人力资源部</option>
+            <option>运营管理部</option>
+          </select>
+        </label>
+        <div class="form-grid">
+          <label>负责人<input name="owner" required placeholder="姓名" /></label>
+          <label>截止日期<input name="dueDate" type="date" required /></label>
+        </div>
+        <label>任务状态
+          <select name="status">
+            <option value="todo">待处理</option>
+            <option value="progress">进行中</option>
+            <option value="done">已完成</option>
+          </select>
+        </label>
+        <label>任务说明<textarea name="description" rows="3" placeholder="补充任务目标与交付要求"></textarea></label>
+        <div class="dialog-actions">
+          <button type="button" class="secondary-button" id="cancelDialog">取消</button>
+          <button type="submit" class="primary-button">创建任务</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
